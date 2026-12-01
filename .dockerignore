@@ -1,0 +1,8 @@
+﻿.git
+.env
+.claude
+.mcp.json
+vendor
+node_modules
+database/*.sqlite
+storage/logs/*.log
