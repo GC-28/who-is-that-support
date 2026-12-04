@@ -3,550 +3,575 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Who is that? | Official Website</title>
-    <meta name="description" content="NPCに紛れた本物を探せ！Who is that? 公式サイト">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "Arial", "Noto Sans JP", sans-serif;
-            background: #101629;
-            color: #fff;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        header {
-            height: 80px;
-            padding: 0 7%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(12, 19, 38, 0.96);
-            border-bottom: 1px solid rgba(255,255,255,.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo img {
-            width: 190px;
-            max-height: 65px;
-            object-fit: contain;
-        }
-
-        nav {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-            font-size: 14px;
-        }
-
-        nav a {
-            color: #d4d9e8;
-            transition: .2s;
-        }
-
-        nav a:hover {
-            color: #55e6ff;
-        }
-
-        .nav-contact {
-            padding: 12px 22px;
-            border-radius: 30px;
-            background: #18bfe0;
-            color: #071625;
-            font-weight: bold;
-        }
-
-        .hero {
-            min-height: 680px;
-            display: flex;
-            align-items: center;
-            padding: 80px 8%;
-            background:
-                linear-gradient(90deg, rgba(9,15,32,.95), rgba(9,15,32,.45)),
-                url("/assets/images/main-visual.png") center/cover no-repeat;
-        }
-
-        .hero-content {
-            max-width: 650px;
-        }
-
-        .eyebrow {
-            color: #54e7ff;
-            letter-spacing: 5px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 25px;
-        }
-
-        .hero h1 {
-            font-size: clamp(48px, 7vw, 88px);
-            line-height: 1.05;
-            margin-bottom: 25px;
-            font-weight: 900;
-            text-shadow: 0 5px 25px rgba(0,0,0,.5);
-        }
-
-        .hero h1 span {
-            color: #54e7ff;
-        }
-
-        .hero p {
-            font-size: 20px;
-            line-height: 1.9;
-            color: #dce5f5;
-            margin-bottom: 35px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 17px 32px;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: .25s;
-        }
-
-        .button:hover {
-            transform: translateY(-4px);
-        }
-
-        .button-primary {
-            background: #28d4ee;
-            color: #071625;
-            box-shadow: 0 8px 25px rgba(40,212,238,.25);
-        }
-
-        .button-secondary {
-            border: 1px solid rgba(255,255,255,.6);
-            background: rgba(255,255,255,.08);
-        }
-
-        section {
-            padding: 100px 8%;
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 55px;
-        }
-
-        .section-heading small {
-            color: #42d9f3;
-            letter-spacing: 4px;
-            font-weight: bold;
-        }
-
-        .section-heading h2 {
-            font-size: 38px;
-            margin-top: 12px;
-        }
-
-        .section-heading p {
-            color: #aeb9d0;
-            margin-top: 15px;
-        }
-
-        .about {
-            background: #151f38;
-        }
-
-        .about-content {
-            max-width: 850px;
-            margin: auto;
-            text-align: center;
-            font-size: 17px;
-            line-height: 2.2;
-            color: #d6deee;
-        }
-
-        .features {
-            background: #101629;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .feature-card {
-            background: #1b2947;
-            border: 1px solid rgba(255,255,255,.08);
-            border-radius: 15px;
-            padding: 35px 25px;
-            text-align: center;
-            transition: .25s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-7px);
-            border-color: #36d9f1;
-        }
-
-        .feature-icon {
-            font-size: 42px;
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            font-size: 21px;
-            margin-bottom: 15px;
-        }
-
-        .feature-card p {
-            color: #b6c1d6;
-            line-height: 1.8;
-            font-size: 14px;
-        }
-
-        .support {
-            background: linear-gradient(135deg, #172849, #101629);
-            text-align: center;
-        }
-
-        .support-box {
-            max-width: 850px;
-            margin: auto;
-            padding: 55px 30px;
-            border-radius: 18px;
-            background: rgba(255,255,255,.06);
-            border: 1px solid rgba(255,255,255,.1);
-        }
-
-        .support-box h2 {
-            font-size: 34px;
-            margin-bottom: 20px;
-        }
-
-        .support-box p {
-            color: #c4cee0;
-            line-height: 2;
-            margin-bottom: 30px;
-        }
-
-        footer {
-            padding: 35px 7%;
-            text-align: center;
-            background: #090f20;
-            color: #8591aa;
-            font-size: 13px;
-        }
-
-        footer p {
-            margin-top: 10px;
-        }
-
-/* ゲームプレイ動画 */
-.movie {
-    background: #151f38;
-}
-
-.movie-container {
-    max-width: 1000px;
-    margin: auto;
-    overflow: hidden;
-    border-radius: 16px;
-    border: 1px solid rgba(255,255,255,.15);
-    box-shadow: 0 15px 40px rgba(0,0,0,.35);
-    background: #000;
-}
-
-.movie-container video {
-    width: 100%;
-    display: block;
-}
-
-/* キャラクター紹介 */
-.characters {
-    background: #101629;
-}
-
-.character-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.character-card {
-    background: #1b2947;
-    border-radius: 15px;
-    overflow: hidden;
-    text-align: center;
-    border: 1px solid rgba(255,255,255,.1);
-    transition: .25s;
-}
-
-.character-card:hover {
-    transform: translateY(-8px);
-    border-color: #42d9f3;
-}
-
-.character-card img {
-    width: 100%;
-    height: 320px;
-    object-fit: contain;
-    padding: 15px;
-    background: #202f50;
-}
-
-.character-card h3 {
-    font-size: 20px;
-    padding: 18px 10px 8px;
-}
-
-.character-card p {
-    color: #b6c1d6;
-    font-size: 14px;
-    padding: 0 15px 22px;
-    line-height: 1.8;
-}
-
-@media (max-width: 750px) {
-    .character-grid {
-        grid-template-columns: 1fr;
-        max-width: 400px;
-    }
-
-    .character-card img {
-        height: 280px;
-    }
-}
-
-        @media (max-width: 750px) {
-            header {
-                height: auto;
-                padding: 15px 5%;
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav {
-                gap: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
-                font-size: 12px;
-            }
-
-            .hero {
-                min-height: 560px;
-                padding: 70px 7%;
-                background-position: center;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            section {
-                padding: 75px 6%;
-            }
-
-            .feature-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-heading h2 {
-                font-size: 30px;
-            }
-        }
-    </style>
+    <meta name="description" content="その人、NPC？ それとも本物？ 約40人のNPCに紛れたプレイヤーを見破る、ブロック風3D心理戦ゲーム『Who is that?』">
+    <title>Who is that? | 公式ゲームサイト</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-
 <body>
 
-<header>
-    <a href="/" class="logo">
-        <img src="{{ asset('assets/images/logo.png') }}" alt="Who is that?">
+<header class="site-header">
+    <a href="{{ url('/') }}" class="logo">
+        <img src="{{ asset('assets/images/Logo.png') }}" alt="Who is that?">
     </a>
 
-    <nav>
-        <a href="/">HOME</a>
+    <nav class="main-nav">
         <a href="#about">ABOUT</a>
-        <a href="#movie">MOVIE</a>
-        <a href="#characters">CHARACTER</a>
-        <a href="#features">CONTENTS</a>
-     <a href="#support">SUPPORT</a>
-        <a href="{{ route('reports.create') }}" class="nav-contact">お問い合わせ</a>
+        <a href="#how-to-play">HOW TO PLAY</a>
+        <a href="#modes">GAME MODES</a>
+        <a href="#characters">CHARACTERS</a>
+        <a href="#support" class="nav-contact">SUPPORT</a>
     </nav>
 </header>
 
 <main>
 
+    <!-- メインビジュアル -->
     <section class="hero">
+        <div class="hero-overlay"></div>
+
         <div class="hero-content">
-            <div class="eyebrow">OFFICIAL GAME WEBSITE</div>
+            <p class="hero-kicker">A BLOCK-STYLE 3D MIND GAME</p>
+            <h1>WHO IS<br><span>THAT?</span></h1>
 
-            <h1>
-                Who is<br>
-                <span>that?</span>
-            </h1>
+            <p class="hero-catch">
+                その人、NPC？<br>
+                それとも……本物？
+            </p>
 
-            <p>
-                NPCに紛れた本物を探せ！<br>
-                あなたは街の中から本物を見つけ出せるか？
+            <p class="hero-description">
+                街にまぎれた“本物”を見つけ出せ。<br>
+                観察力と駆け引きが勝敗を分ける心理戦。
             </p>
 
             <div class="hero-buttons">
-                <a href="#about" class="button button-primary">
-                    ゲーム紹介を見る
-                </a>
+                <a href="#about" class="button button-primary">ゲームを知る <span>↓</span></a>
+                <a href="#movie" class="button button-ghost">プレイ映像を見る <span>▶</span></a>
+            </div>
+        </div>
 
-                <a href="#support" class="button button-secondary">
-                    サポート情報
-                </a>
+        <div class="hero-bottom">
+            <span>OBSERVE</span>
+            <span>DISGUISE</span>
+            <span>ATTACK</span>
+        </div>
+    </section>
+
+    <!-- ゲーム紹介 -->
+    <section class="section about-section" id="about">
+        <div class="section-heading">
+            <p class="section-label">01 / ABOUT THE GAME</p>
+            <h2>みんなが同じ顔。<br><span>だから、怪しい。</span></h2>
+            <p class="section-lead">
+                見た目だけでは、誰が本物なのかわからない。
+            </p>
+        </div>
+
+        <div class="about-layout">
+            <div class="about-image">
+                <img src="{{ asset('assets/images/main-visual.png') }}" alt="Who is that? のゲームビジュアル">
+                <span class="image-caption">FIND THE REAL PLAYER</span>
+            </div>
+
+            <div class="about-copy">
+                <p>
+                    『Who is that?』は、ブロックの街を舞台にした
+                    最大8人で遊べる3D心理戦ゲームです。
+                </p>
+                <p>
+                    街には約40人のNPCが歩いています。
+                    プレイヤーもNPCと同じスキン、同じ速さで行動するため、
+                    見た目だけで本物を見分けることはできません。
+                </p>
+                <p>
+                    近づいたときの反応、不自然な立ち止まり、
+                    視線の向き。小さな違和感を見つけて、
+                    相手の正体を見破りましょう。
+                </p>
+
+                <div class="about-stats">
+                    <div>
+                        <strong>40<span>人</span></strong>
+                        <small>街を歩くNPC</small>
+                    </div>
+                    <div>
+                        <strong>8<span>人</span></strong>
+                        <small>最大プレイヤー数</small>
+                    </div>
+                    <div>
+                        <strong>10<span>種類</span></strong>
+                        <small>ゲームモード</small>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="about" id="about">
+    <!-- ゲームの特徴 -->
+    <section class="feature-section">
+        <div class="section">
+            <div class="section-heading">
+                <p class="section-label">02 / GAME FEATURES</p>
+                <h2>見破るか、<span>見破られるか。</span></h2>
+                <p class="section-lead">
+                    何気ない行動が、勝敗を左右する。
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-number">01</span>
+                    <div class="feature-icon">👀</div>
+                    <h3>観察して見破る</h3>
+                    <p>
+                        NPCとプレイヤーは同じ見た目。
+                        反応や視線、立ち止まるタイミングなど、
+                        わずかな違いを手がかりに本物を探します。
+                    </p>
+                </article>
+
+                <article class="feature-card feature-highlight">
+                    <span class="feature-number">02</span>
+                    <div class="feature-icon">🙇</div>
+                    <h3>まさかの「ごめん！」</h3>
+                    <p>
+                        NPCを攻撃してしまうと、その場で動けなくなり、
+                        頭を下げて謝ります。間違えた瞬間、
+                        本物のプレイヤーに正体が伝わってしまいます。
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-number">03</span>
+                    <div class="feature-icon">🎭</div>
+                    <h3>スキルで正体を隠す</h3>
+                    <p>
+                        キャラクターごとに異なるスキルを使って、
+                        相手を探したり、NPCに紛れたり、
+                        一気に距離を詰めたりできます。
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-number">04</span>
+                    <div class="feature-icon">🎮</div>
+                    <h3>遊び方は10通り</h3>
+                    <p>
+                        生き残りを競うモードから、チーム戦、
+                        ミニゲーム形式まで。気分に合わせて
+                        さまざまなルールで遊べます。
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 遊び方 -->
+    <section class="section how-section" id="how-to-play">
         <div class="section-heading">
-            <small>ABOUT THE GAME</small>
-            <h2>ゲーム紹介</h2>
-            <p>Who is that? とは</p>
+            <p class="section-label">03 / HOW TO PLAY</p>
+            <h2>遊び方はシンプル。<br><span>でも、見破るのは難しい。</span></h2>
+            <p class="section-lead">基本の遊び方は3ステップ。</p>
         </div>
 
-        <div class="about-content">
+        <div class="step-list">
+            <article class="step-card">
+                <div class="step-number">STEP <strong>01</strong></div>
+                <div class="step-symbol">🏙️</div>
+                <h3>街にまぎれる</h3>
+                <p>
+                    街に降り立ち、NPCたちの中に紛れて行動します。
+                    自分の正体を悟られないようにしましょう。
+                </p>
+            </article>
+
+            <div class="step-arrow">→</div>
+
+            <article class="step-card">
+                <div class="step-number">STEP <strong>02</strong></div>
+                <div class="step-symbol">🔍</div>
+                <h3>怪しい人を探す</h3>
+                <p>
+                    周囲の動きや反応を観察。
+                    本物だと思う相手に近づき、クリックで攻撃します。
+                </p>
+            </article>
+
+            <div class="step-arrow">→</div>
+
+            <article class="step-card">
+                <div class="step-number">STEP <strong>03</strong></div>
+                <div class="step-symbol">🏆</div>
+                <h3>勝利をつかむ</h3>
+                <p>
+                    最後まで生き残る、または多くの相手を倒すなど、
+                    選んだゲームモードの勝利条件を目指します。
+                </p>
+            </article>
+        </div>
+
+        <p class="section-note">
+            ※勝利条件はゲームモードによって異なります。
+        </p>
+    </section>
+
+    <!-- ゲームモード -->
+    <section class="mode-section" id="modes">
+        <div class="section">
+            <div class="section-heading">
+                <p class="section-label">04 / GAME MODES</p>
+                <h2>気分に合わせて選べる。<br><span>全10種類のゲームモード。</span></h2>
+                <p class="section-lead">
+                    同じ街でも、ルールが変われば遊び方も変わる。
+                </p>
+            </div>
+
+            <div class="mode-grid">
+                <article class="mode-card">
+                    <span>MODE 01</span>
+                    <h3>ラストマンスタンディング</h3>
+                    <p>最後のひとりになるまで生き残りを目指すモード。</p>
+                </article>
+
+                <article class="mode-card">
+                    <span>MODE 02</span>
+                    <h3>チームランブル</h3>
+                    <p>チームに分かれて戦う対戦モード。</p>
+                </article>
+
+                <article class="mode-card">
+                    <span>MODE 03</span>
+                    <h3>バック・トゥ・ベーシック</h3>
+                    <p>スキルなしで、観察力と判断力を競うモード。</p>
+                </article>
+
+                <article class="mode-card">
+                    <span>MODE 04</span>
+                    <h3>ボムズアウェイ</h3>
+                    <p>爆弾を押し付け合う、緊張感のあるモード。</p>
+                </article>
+
+                <article class="mode-card">
+                    <span>MODE 05</span>
+                    <h3>クーポンフレンジー</h3>
+                    <p>クーポンをテーマにしたゲームモード。</p>
+                </article>
+
+                <article class="mode-card">
+                    <span>MODE 06</span>
+                    <h3>チームクーポンフレンジー</h3>
+                    <p>チームで協力するクーポンフレンジー。</p>
+                </article>
+
+                <article class="mode-card">
+                    <span>MODE 07</span>
+                    <h3>だるまさんがころんだ</h3>
+                    <p>動くタイミングを見極める、定番ルールのモード。</p>
+                </article>
+
+                <article class="mode-card">
+                    <span>MODE 08</span>
+                    <h3>警察と泥棒</h3>
+                    <p>警察と泥棒に分かれて遊ぶチーム形式のモード。</p>
+                </article>
+
+                <article class="mode-card">
+                    <span>MODE 09</span>
+                    <h3>ランダムデスマッチ</h3>
+                    <p>ランダムな条件で対戦を楽しむモード。</p>
+                </article>
+
+                <article class="mode-card">
+                    <span>MODE 10</span>
+                    <h3>ランダム</h3>
+                    <p>どのルールになるかは始まってからのお楽しみ。</p>
+                </article>
+            </div>
+
+            <div class="mode-settings">
+                <div>
+                    <span class="setting-label">TIME LIMIT</span>
+                    <strong>1〜5分</strong>
+                    <p>制限時間を選択</p>
+                </div>
+                <div>
+                    <span class="setting-label">ROUNDS</span>
+                    <strong>1〜7回</strong>
+                    <p>ラウンド数を選択</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- キャラクター -->
+    <section class="section character-section" id="characters">
+        <div class="section-heading">
+            <p class="section-label">05 / CHARACTERS</p>
+            <h2>4人のキャラクター。<br><span>それぞれ違う戦い方。</span></h2>
+            <p class="section-lead">
+                自分に合ったスキルを選んで、心理戦を有利に進めよう。
+            </p>
+        </div>
+
+        <div class="character-grid">
+            <article class="character-card">
+                <div class="character-art">
+                    <img src="{{ asset('assets/images/character-1.png') }}" alt="キャラクター1">
+                </div>
+                <div class="character-detail">
+                    <span>SCOUT</span>
+                    <h3>スカウト</h3>
+                    <p class="skill-name">SKILL / 索敵</p>
+                    <p>近くにいるプレイヤーの位置を探る。相手を見つけるための情報収集が得意。</p>
+                </div>
+            </article>
+
+            <article class="character-card">
+                <div class="character-art">
+                    <img src="{{ asset('assets/images/character-2.png') }}" alt="キャラクター2">
+                </div>
+                <div class="character-detail">
+                    <span>TRICKSTER</span>
+                    <h3>トリックスター</h3>
+                    <p class="skill-name">SKILL / ざわめき</p>
+                    <p>周囲のNPCを逃げさせる。街の動きを変えて、相手を揺さぶる。</p>
+                </div>
+            </article>
+
+            <article class="character-card">
+                <div class="character-art">
+                    <img src="{{ asset('assets/images/character-3.png') }}" alt="キャラクター3">
+                </div>
+                <div class="character-detail">
+                    <span>CHAMELEON</span>
+                    <h3>カメレオン</h3>
+                    <p class="skill-name">SKILL / 変装</p>
+                    <p>近くのNPCそっくりに変身。周囲に溶け込み、正体を隠す。</p>
+                </div>
+            </article>
+
+            <article class="character-card character-fourth">
+                <div class="character-art character-placeholder">
+                    <span>RUNNER</span>
+                </div>
+                <div class="character-detail">
+                    <span>RUNNER</span>
+                    <h3>ランナー</h3>
+                    <p class="skill-name">SKILL / ダッシュ</p>
+                    <p>一気に踏み込むダッシュで、距離を詰める。スピードを活かした戦い方が得意。</p>
+                </div>
+            </article>
+        </div>
+
+        <p class="section-note">
+            ※スキルの演出は基本的に使用者本人にだけ見える設定です。
+        </p>
+    </section>
+
+    <!-- スキンとエモート -->
+    <section class="style-section">
+        <div class="section">
+            <div class="section-heading">
+                <p class="section-label">06 / STYLE & EMOTES</p>
+                <h2>自分らしい姿で、<span>街にまぎれよう。</span></h2>
+                <p class="section-lead">
+                    見た目も行動も、心理戦の一部。
+                </p>
+            </div>
+
+            <div class="style-grid">
+                <div class="style-panel">
+                    <div class="style-number">14</div>
+                    <h3>種類のスキン</h3>
+                    <p>
+                        14種類のスキンから好きな姿を選択。
+                        自分らしい見た目でゲームに参加しよう。
+                    </p>
+                </div>
+
+                <div class="style-panel">
+                    <div class="style-number">05</div>
+                    <h3>種類のエモート</h3>
+                    <p>
+                        挑発、やれやれ、手を振る、ダンス、忍者ダンス。
+                        NPCもエモートすることがあるので油断は禁物。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ソロモード -->
+    <section class="section solo-section">
+        <div class="solo-content">
+            <div class="solo-text">
+                <p class="section-label">07 / SOLO PLAY</p>
+                <h2>ひとりでも、<br><span>心理戦は始まる。</span></h2>
+                <p>
+                    友だちがいなくても大丈夫。
+                    ソロモードでは、プレイヤーのふりをするAIボットを探します。
+                </p>
+                <p>
+                    ボットは近づくとあなたを狙ってきます。
+                    相手の動きを読み、正体を見破りましょう。
+                </p>
+
+                <div class="difficulty-list">
+                    <span>かんたん</span>
+                    <span>ふつう</span>
+                    <span>むずかしい</span>
+                </div>
+                <p class="section-note">3段階の難易度から選べます。</p>
+            </div>
+
+            <div class="solo-visual">
+                <img src="{{ asset('assets/images/main-visual.png') }}" alt="ソロモードのゲームイメージ">
+            </div>
+        </div>
+    </section>
+
+    <!-- マルチプレイ -->
+    <section class="multiplayer-section">
+        <div class="section">
+            <p class="section-label">08 / MULTIPLAYER</p>
+            <h2>友だちを誘って、<br><span>正体を見破り合おう。</span></h2>
             <p>
-                「Who is that?」は、NPCに紛れた本物を探し出すゲームです。
-                にぎやかな街並みの中で、あなたの観察力が試されます。
-                周囲をよく見て、隠された違いを見つけ出しましょう。
+                ルームコードを友だちに教えるだけで合流できます。
+                最大8人で、誰が本物なのかを探り合おう。
+            </p>
+            <div class="multiplayer-facts">
+                <div><strong>1〜8</strong><span>プレイヤー人数</span></div>
+                <div><strong>ROOM</strong><span>コードで合流</span></div>
+                <div><strong>SHORT</strong><span>短時間ラウンド</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- プレイ動画 -->
+    <section class="section movie-section" id="movie">
+        <div class="section-heading">
+            <p class="section-label">09 / GAMEPLAY MOVIE</p>
+            <h2>ゲームの様子をチェック。</h2>
+            <p class="section-lead">実際のプレイ映像をご覧ください。</p>
+        </div>
+
+        <div class="video-frame">
+            <video controls playsinline preload="metadata"
+                   poster="{{ asset('assets/images/main-visual.png') }}">
+                <source src="{{ asset('assets/videos/gameplay.mp4') }}" type="video/mp4">
+                お使いのブラウザでは動画を再生できません。
+            </video>
+        </div>
+    </section>
+
+    <!-- スクリーンショット -->
+    <section class="screenshot-section">
+        <div class="section">
+            <div class="section-heading">
+                <p class="section-label">10 / SCREENSHOTS</p>
+                <h2>ブロックの街を見てみよう。</h2>
+            </div>
+
+            <div class="screenshot-grid">
+                <figure>
+                    <img src="{{ asset('assets/images/main-visual.png') }}" alt="ゲームのメインビジュアル">
+                    <figcaption>GAME WORLD</figcaption>
+                </figure>
+                <figure>
+                    <img src="{{ asset('assets/images/character-1.png') }}" alt="ゲームキャラクター">
+                    <figcaption>CHARACTER</figcaption>
+                </figure>
+                <figure>
+                    <img src="{{ asset('assets/images/character-2.png') }}" alt="ゲームキャラクター">
+                    <figcaption>CHARACTER</figcaption>
+                </figure>
+            </div>
+            <p class="section-note">
+                ※現在掲載している画像は既存のゲーム素材です。追加のプレイ画面は今後掲載予定です。
             </p>
         </div>
     </section>
 
-    <section class="features" id="features">
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
         <div class="section-heading">
-            <small>GAME CONTENTS</small>
-            <h2>ゲームコンテンツ</h2>
-            <p>ゲーム内で楽しめるコンテンツ</p>
+            <p class="section-label">11 / FAQ</p>
+            <h2>よくある質問</h2>
         </div>
 
-        <div class="feature-grid">
+        <div class="faq-list">
+            <details>
+                <summary>何人で遊べますか？</summary>
+                <p>ソロモードでは1人から遊べます。オンラインでは最大8人でのプレイに対応しています。</p>
+            </details>
 
-            <div class="feature-card">
-                <div class="feature-icon">🔍</div>
-                <h3>本物を探せ！</h3>
-                <p>
-                    NPCたちに紛れた本物を探そう。
-                    街の中をよく観察して見つけ出そう！
-                </p>
-            </div>
+            <details>
+                <summary>ひとりでも楽しめますか？</summary>
+                <p>はい。ソロモードではAIボットを相手にプレイできます。難易度は3段階から選べます。</p>
+            </details>
 
-            <div class="feature-card">
-                <div class="feature-icon">👤</div>
-                <h3>キャラクター</h3>
-                <p>
-                    ゲームに登場するキャラクターたち。
-                    お気に入りのキャラクターを見つけよう。
-                </p>
-            </div>
+            <details>
+                <summary>友だちと遊ぶにはどうすればいいですか？</summary>
+                <p>ルームコードを友だちに共有することで、同じルームに合流できます。</p>
+            </details>
 
-            <div class="feature-card">
-                <div class="feature-icon">🛒</div>
-                <h3>ショップ</h3>
-                <p>
-                    ゲーム内ショップでアイテムをチェック。
-                    自分だけの楽しみ方を見つけよう。
-                </p>
-            </div>
+            <details>
+                <summary>どんなゲームモードがありますか？</summary>
+                <p>ラストマンスタンディング、チームランブル、だるまさんがころんだ、警察と泥棒など、全10種類のモードがあります。</p>
+            </details>
 
+            <details>
+                <summary>無料で遊べますか？</summary>
+                <p>公開時の料金・配布方針については、決まり次第こちらでお知らせします。</p>
+            </details>
+
+            <details>
+                <summary>不具合を見つけた場合は？</summary>
+                <p>サポートページからバグ報告や感想を送信できます。開発者が内容を確認し、改善に役立てます。</p>
+            </details>
         </div>
     </section>
 
-<!-- ゲームプレイ動画 -->
-<section class="movie" id="movie">
-    <div class="section-heading">
-        <small>GAMEPLAY MOVIE</small>
-        <h2>ゲームプレイ動画</h2>
-        <p>Who is that? のゲーム画面をチェック！</p>
-    </div>
-
-    <div class="movie-container">
-        <video controls playsinline preload="metadata" poster="{{ asset('assets/images/main-visual.png') }}">
-            <source src="{{ asset('assets/videos/gameplay.mp4') }}" type="video/mp4">
-            お使いのブラウザは動画に対応していません。
-        </video>
-    </div>
-</section>
-
-<!-- キャラクター紹介 -->
-<section class="characters" id="characters">
-    <div class="section-heading">
-        <small>CHARACTER</small>
-        <h2>キャラクター紹介</h2>
-        <p>ゲームに登場するキャラクターたち</p>
-    </div>
-
-    <div class="character-grid">
-
-        <div class="character-card">
-            <img src="{{ asset('assets/images/character-1.png') }}" alt="キャラクター1">
-            <h3>CHARACTER 01</h3>
-            <p>ゲームに登場するキャラクター</p>
-        </div>
-
-        <div class="character-card">
-            <img src="{{ asset('assets/images/character-2.png') }}" alt="キャラクター2">
-            <h3>CHARACTER 02</h3>
-            <p>ゲームに登場するキャラクター</p>
-        </div>
-
-        <div class="character-card">
-            <img src="{{ asset('assets/images/character-3.png') }}" alt="キャラクター3">
-            <h3>CHARACTER 03</h3>
-            <p>ゲームに登場するキャラクター</p>
-        </div>
-
-    </div>
-</section>
-
-    <section class="support" id="support">
-        <div class="support-box">
-            <div class="section-heading">
-                <small>SUPPORT CENTER</small>
-                <h2>サポート・お問い合わせ</h2>
-            </div>
-
+    <!-- サポート -->
+    <section class="support-section" id="support">
+        <div class="support-inner">
+            <p class="section-label">12 / SUPPORT & FEEDBACK</p>
+            <h2>あなたの発見が、<br><span>ゲームをもっと面白くする。</span></h2>
             <p>
-                ゲームに関するお問い合わせや不具合の報告はこちらから。<br>
-                いただいた報告は、今後の改善に役立てます。
+                不具合や気になった点、遊んでみた感想をぜひ聞かせてください。
+                みなさんからの声を、今後の開発に活かしていきます。
             </p>
 
             <a href="{{ route('reports.create') }}" class="button button-primary">
-                お問い合わせ・バグ報告
+                バグ報告・感想を送る <span>→</span>
             </a>
+
+            <p class="support-small">
+                テスト参加についての相談も、こちらからお寄せください。
+            </p>
         </div>
     </section>
 
 </main>
 
-<footer>
-    <strong>Who is that?</strong>
-    <p>© 2026 Who is that? All Rights Reserved.</p>
+<footer class="site-footer">
+    <a href="{{ url('/') }}" class="footer-logo">WHO IS THAT?</a>
+    <p>その人、NPC？ それとも……本物？</p>
+
+    <div class="footer-links">
+        <a href="#about">ABOUT</a>
+        <a href="#modes">GAME MODES</a>
+        <a href="#characters">CHARACTERS</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support">SUPPORT</a>
+    </div>
+
+    <div class="credits">
+        <p>Developed with Unity</p>
+        <p>Networking : Photon Fusion</p>
+        <p>Font : Noto Sans CJK JP (SIL Open Font License 1.1)</p>
+    </div>
+
+    <small>© 2026 Who is that? All Rights Reserved.</small>
 </footer>
 
 </body>
