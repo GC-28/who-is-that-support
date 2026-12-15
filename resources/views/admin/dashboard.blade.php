@@ -94,12 +94,7 @@
             color: white;
         }
 
-        .delete {
-            background: #dc2626;
-            color: white;
-        }
-
-        .logout {
+        .delete, .logout {
             background: #dc2626;
             color: white;
         }
@@ -116,6 +111,32 @@
             gap: 10px;
             flex-wrap: wrap;
             margin-top: 20px;
+        }
+
+        .news-link,
+        .tester-link {
+            display: inline-block;
+            padding: 12px 22px;
+            margin: 15px 8px 10px 0;
+            background: #16c5d8;
+            color: #07131e;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .news-link:hover,
+        .tester-link:hover {
+            background: #67e8f9;
+        }
+
+        .tester-link {
+            background: #a78bfa;
+        }
+
+        .tester-link:hover {
+            background: #c4b5fd;
         }
 
         @media (max-width: 700px) {
@@ -141,6 +162,14 @@
 
     <h1>バグ報告管理</h1>
     <p>プレイヤーから届いた報告を確認・管理できます。</p>
+
+    <a href="{{ route('admin.news.index') }}" class="news-link">
+        NEWS管理 →
+    </a>
+
+    <a href="{{ route('admin.testers.index') }}" class="tester-link">
+        テスター応募管理 →
+    </a>
 
     @if (session('success'))
         <div class="success">
